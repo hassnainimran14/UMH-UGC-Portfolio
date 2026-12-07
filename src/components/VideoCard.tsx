@@ -1,25 +1,39 @@
 import { ArrowUpRight, Play } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { buildWhatsAppLink } from '@/config';
 import type { UGCDemo } from '@/data/ugcDemos';
 
 interface VideoCardProps {
   demo: UGCDemo;
   isActive: boolean;
-  onRequestPlay: (id: number, video: HTMLVideoElement | null) => void;
+  onRegister: (id: number, video: HTMLVideoElement | null) => void;
+  onRequestPlay: (id: number) => void;
 }
 
-export function VideoCard({ demo, isActive, onRequestPlay }: VideoCardProps) {
+export function VideoCard({ demo, isActive, onRegister, onRequestPlay }: VideoCardProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [hasStarted, setHasStarted] = useState(false);
   const [posterFailed, setPosterFailed] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
 
+  // Register (and unregister) this card's video element with the parent.
+  useEffect(() => {
+    onRegister(demo.id, videoRef.current);
+    return () => onRegister(demo.id, null);
+  }, [demo.id, onRegister]);
+
   const handlePlay = () => {
     if (!demo.videoUrl || videoFailed) return;
-    onRequestPlay(demo.id, videoRef.current);
+    onRequestPlay(demo.id);
     void videoRef.current?.play().catch(() => setVideoFailed(true));
   };
+
+  // When another card becomes active while this one is playing, reflect that in state.
+  useEffect(() => {
+    if (!isActive && hasStarted && !videoRef.current?.paused) {
+      setHasStarted(false);
+    }
+  }, [isActive, hasStarted]);
 
   const showPlaceholder = !demo.videoUrl || videoFailed;
   const videoSrc = demo.videoUrl ? `${demo.videoUrl}#t=0.1` : undefined;
@@ -40,12 +54,34 @@ export function VideoCard({ demo, isActive, onRequestPlay }: VideoCardProps) {
           </div>
         ) : (
           <>
-            <video ref={videoRef} src={videoSrc} poster={demo.poster || undefined} preload="metadata" playsInline controls={hasStarted} onPlay={() => { setHasStarted(true); onRequestPlay(demo.id, videoRef.current); }} onError={() => { setVideoFailed(true); setHasStarted(false); }} className="absolute inset-0 h-full w-full object-cover" />
-            {!hasStarted && <div className="video-thumbnail-overlay" aria-hidden="true" />}
+            <video
+              ref={videoRef}
+              src={videoSrc}
+              poster={demo.poster || undefined}
+              preload="metadata"
+              playsInline
+              controls={hasStarted && isActive}
+              onPlay={() => { setHasStarted(true); onRequestPlay(demo.id); }}
+              onPause={() => { if (!isActive) setHasStarted(false); }}
+              onError={() => { setVideoFailed(true); setHasStarted(false); }}
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+            {!(hasStarted && isActive) && <div className="video-thumbnail-overlay" aria-hidden="true" />}
           </>
         )}
-        {!hasStarted && <button type="button" onClick={handlePlay} className="video-play-button" aria-label={showPlaceholder ? `Preview ${demo.title} coming soon` : `Play ${demo.title}`}><Play size={21} fill="currentColor" /></button>}
-        <div className="absolute left-4 top-4 rounded-full border border-white/15 bg-slate-900/35 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.18em] text-white/75 backdrop-blur-sm">{demo.id < 10 ? `0${demo.id}` : demo.id}</div>
+        {!(hasStarted && isActive) && (
+          <button
+            type="button"
+            onClick={handlePlay}
+            className="video-play-button"
+            aria-label={showPlaceholder ? `Preview ${demo.title} coming soon` : `Play ${demo.title}`}
+          >
+            <Play size={21} fill="currentColor" />
+          </button>
+        )}
+        <div className="absolute left-4 top-4 rounded-full border border-white/15 bg-slate-900/35 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.18em] text-white/75">
+          {demo.id < 10 ? `0${demo.id}` : demo.id}
+        </div>
       </div>
       <div className="mt-5 flex flex-1 flex-col">
         <h3 className="font-display text-2xl font-semibold tracking-[-0.03em] text-slate-900">{demo.title}</h3>
