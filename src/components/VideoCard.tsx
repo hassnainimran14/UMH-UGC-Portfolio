@@ -22,6 +22,7 @@ export function VideoCard({ demo, isActive, onRequestPlay }: VideoCardProps) {
   };
 
   const showPlaceholder = !demo.videoUrl || videoFailed;
+  const videoSrc = demo.videoUrl ? `${demo.videoUrl}#t=0.1` : undefined;
 
   return (
     <article className="group flex flex-col">
@@ -38,7 +39,10 @@ export function VideoCard({ demo, isActive, onRequestPlay }: VideoCardProps) {
             <div className="absolute inset-x-6 bottom-7 text-center"><p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/60">Replaceable creative frame</p><p className="mt-2 font-display text-lg font-semibold text-white/90">Video Coming Soon</p></div>
           </div>
         ) : (
-          <video ref={videoRef} src={demo.videoUrl} poster={demo.poster || undefined} preload="none" playsInline controls={hasStarted} onPlay={() => { setHasStarted(true); onRequestPlay(demo.id, videoRef.current); }} onError={() => { setVideoFailed(true); setHasStarted(false); }} className="absolute inset-0 h-full w-full object-cover" />
+          <>
+            <video ref={videoRef} src={videoSrc} poster={demo.poster || undefined} preload="metadata" playsInline controls={hasStarted} onPlay={() => { setHasStarted(true); onRequestPlay(demo.id, videoRef.current); }} onError={() => { setVideoFailed(true); setHasStarted(false); }} className="absolute inset-0 h-full w-full object-cover" />
+            {!hasStarted && <div className="video-thumbnail-overlay" aria-hidden="true" />}
+          </>
         )}
         {!hasStarted && <button type="button" onClick={handlePlay} className="video-play-button" aria-label={showPlaceholder ? `Preview ${demo.title} coming soon` : `Play ${demo.title}`}><Play size={21} fill="currentColor" /></button>}
         <div className="absolute left-4 top-4 rounded-full border border-white/15 bg-slate-900/35 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.18em] text-white/75 backdrop-blur-sm">{demo.id < 10 ? `0${demo.id}` : demo.id}</div>

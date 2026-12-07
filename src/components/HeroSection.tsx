@@ -1,18 +1,6 @@
 import { ArrowDown, ArrowUpRight, Play } from 'lucide-react';
 import { WHATSAPP_URL } from '@/config';
 
-function PreviewFrame({ className, label, accent }: { className: string; label: string; accent: string }) {
-  return (
-    <div className={`preview-frame ${className}`}>
-      <div className={`preview-art ${accent}`}>
-        <div className="preview-glass" />
-        <span className="preview-label">{label}</span>
-        <span className="preview-play"><Play size={15} fill="currentColor" /></span>
-      </div>
-    </div>
-  );
-}
-
 export function HeroSection() {
   return (
     <section id="top" className="relative overflow-hidden pb-20 pt-16 sm:pb-28 sm:pt-24">
@@ -41,27 +29,31 @@ export function HeroSection() {
           </div>
         </div>
 
-        <div className="relative mx-auto h-[570px] w-full max-w-[540px] sm:h-[680px]">
-          <div className="absolute inset-x-8 top-10 h-[78%] rounded-[3rem] bg-violet/10 blur-3xl" />
-          <PreviewFrame className="hero-preview-left" label="STYLE / 01" accent="preview-purple" />
-          <PreviewFrame className="hero-preview-right" label="HOOK / 03" accent="preview-pink" />
-          <div className="hero-main-preview">
-            <div className="hero-main-inner">
-              <div className="flex items-center justify-between text-[9px] font-bold uppercase tracking-[0.2em] text-white/60"><span>UMH / CREATIVE 001</span><span>09:16</span></div>
-              <div className="hero-product-art">
-                <div className="product-ring product-ring-one" />
-                <div className="product-ring product-ring-two" />
-                <div className="product-bottle"><span /></div>
-                <div className="product-word">STORY<br /><b>FIRST</b></div>
-              </div>
-              <div className="mt-auto">
-                <div className="mb-3 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-white/60"><span className="h-1 w-1 rounded-full bg-pink-300" /> Vertical creative preview</div>
-                <div className="h-1 overflow-hidden rounded-full bg-white/15"><div className="h-full w-[42%] rounded-full bg-gradient-to-r from-violet-400 to-pink-400" /></div>
-              </div>
-              <span className="hero-play"><Play size={22} fill="currentColor" /></span>
+        <div className="relative mx-auto min-h-[540px] w-full max-w-[540px] sm:min-h-[620px]">
+          <div className="hero-showcase-glow" />
+          <div className="hero-showcase-card">
+            <div className="hero-showcase-topline">
+              <span className="reel-ad-badge"><span className="reel-ad-dot" /> 9:16 REEL AD</span>
+              <span className="hero-card-code">UMH / CREATIVE 001</span>
+            </div>
+            <div className="hero-showcase-stage">
+              <div className="showcase-sun" />
+              <div className="showcase-grid" />
+              <div className="showcase-product-shadow" />
+              <div className="showcase-bottle"><span className="showcase-bottle-cap" /><span className="showcase-bottle-label">GLOW<br /><b>DAILY</b></span></div>
+              <span className="showcase-side-label">SKIN / ROUTINE<br /><b>01 — 03</b></span>
+              <div className="showcase-hook">Stop scrolling<br /><span>if your skin feels dry</span><br />by 2 PM</div>
+              <div className="showcase-caption"><span className="caption-dot" /> Native caption preview</div>
+              <span className="showcase-play"><Play size={18} fill="currentColor" /></span>
+              <div className="showcase-waveform" aria-hidden="true"><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /></div>
+            </div>
+            <div className="hero-showcase-metrics">
+              <div><strong>3-SEC</strong><span>HOOK</span></div>
+              <div><strong>NATIVE</strong><span>CAPTIONS</span></div>
+              <div><strong>META + TIKTOK</strong><span>READY</span></div>
             </div>
           </div>
-          <div className="absolute bottom-2 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-slate-900/10 bg-slate-900/85 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.2em] text-white/70 backdrop-blur-sm">Product-led creative direction</div>
+          <div className="showcase-float-card"><span className="h-2 w-2 rounded-full bg-pink-500" /><span>Product-led creative direction</span><ArrowUpRight size={15} /></div>
         </div>
       </div>
     </section>
