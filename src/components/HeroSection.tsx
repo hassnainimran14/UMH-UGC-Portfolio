@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUpRight, Play } from 'lucide-react';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { WHATSAPP_URL } from '@/config';
 
 export function HeroSection() {
@@ -30,30 +30,18 @@ export function HeroSection() {
         </div>
 
         <div className="relative mx-auto min-h-[540px] w-full max-w-[540px] sm:min-h-[620px]">
-          <div className="hero-showcase-glow" />
-          <div className="hero-showcase-card">
-            <div className="hero-showcase-topline">
-              <span className="reel-ad-badge"><span className="reel-ad-dot" /> 9:16 REEL AD</span>
-              <span className="hero-card-code">UMH / CREATIVE 001</span>
+          <div className="hero-preview-frame">
+            <div className="hero-preview-topline">
+              <span className="hero-preview-label">9:16 UGC SAMPLE</span>
+              <span className="hero-preview-meta">REAL FRAME / 01</span>
             </div>
-            <div className="hero-showcase-stage">
-              <div className="showcase-sun" />
-              <div className="showcase-grid" />
-              <div className="showcase-product-shadow" />
-              <div className="showcase-bottle"><span className="showcase-bottle-cap" /><span className="showcase-bottle-label">GLOW<br /><b>DAILY</b></span></div>
-              <span className="showcase-side-label">SKIN / ROUTINE<br /><b>01 — 03</b></span>
-              <div className="showcase-hook">Stop scrolling<br /><span>if your skin feels dry</span><br />by 2 PM</div>
-              <div className="showcase-caption"><span className="caption-dot" /> Native caption preview</div>
-              <span className="showcase-play"><Play size={18} fill="currentColor" /></span>
-              <div className="showcase-waveform" aria-hidden="true"><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /></div>
-            </div>
-            <div className="hero-showcase-metrics">
-              <div><strong>3-SEC</strong><span>HOOK</span></div>
-              <div><strong>NATIVE</strong><span>CAPTIONS</span></div>
-              <div><strong>META + TIKTOK</strong><span>READY</span></div>
+            <div className="hero-preview-media">
+              <video src="/demo-01.mp4#t=0.1" preload="metadata" playsInline muted className="w-full h-full object-cover" aria-label="UGC skincare sample preview" />
+              <div className="hero-preview-shade" aria-hidden="true" />
+              <div className="hero-preview-caption">Hook <span>•</span> Story <span>•</span> CTA</div>
             </div>
           </div>
-          <div className="showcase-float-card"><span className="h-2 w-2 rounded-full bg-pink-500" /><span>Product-led creative direction</span><ArrowUpRight size={15} /></div>
+          <div className="hero-preview-note"><span className="hero-preview-note-dot" /> Native vertical creative preview <ArrowUpRight size={15} /></div>
         </div>
       </div>
     </section>
